@@ -15,7 +15,7 @@ Every task takes a seed and a trial count (the same seed gives the same
 start states, so a network's score repeats), has a solved test, and
 returns its natural reward, negative where the physics gives one.
 
-- `network-core` (done 2026-10-24, de90688 to dcd3571; speed budget 35 s,
+- `network-core` (done 2026-10-24, 64c0e7d to d791825; speed budget 35 s,
   not the 10 s below, the user's choice after measuring): optibench scores a
   batch of networks through one batched interface (inputs `(n_nets, n_in)`
   to outputs `(n_nets, n_out)`, a `reset`, and a wrapper for one plain
@@ -70,14 +70,14 @@ returns its natural reward, negative where the physics gives one.
 
 ## Current state (2026-10-24)
 
-- Tier 1 (walking skeleton) done and on `main` (4133d55; `main` had no
+- Tier 1 (walking skeleton) done and on `main` (7c38a7b; `main` had no
   commits, so the branch `tier1-skeleton` simply became `main`).
 - Private GitHub repo `Jacopo-DM/optibench` created and `main` pushed
   (2026-10-16, the user's say-so).
 - Made public on 2026-10-18 (the user's choice), so entwined's CI can
   install optibench as a git dependency without credentials.
 - Tier 2, the functions: all six SFU groups are done, 49 functions, on
-  `main` and pushed (ced98e3, 2026-10-17): 500 tests, coverage 100%, ruff and
+  `main` and pushed (e275ef3, 2026-10-17): 500 tests, coverage 100%, ruff and
   pyright clean, and every function evaluates 100,000 points in under 55 ms.
   Every feature branch so far was merged and deleted on the user's say-so;
   the working tree is clean.
@@ -95,55 +95,55 @@ returns its natural reward, negative where the physics gives one.
   results); 83 functions in all, 1578 tests, 100% branch coverage over
   `src` and `tests`; ruff, mypy strict and pyright strict clean.
 - Git (2026-10-18): `main` holds the `formula` spec and task list
-  (5a6efef to 4df5b43, from `spec-formula`) and was pushed at 4df5b43 (the
-  user's say-so); `spec-formula` was deleted (the user's say-so). Module `formula` (569f452 to 0cea41b, then 690f912) was
-  fast-forwarded into `main`, pushed at 690f912 and `formula` deleted
+  (d13e5d6 to 3cd08c0, from `spec-formula`) and was pushed at 3cd08c0 (the
+  user's say-so); `spec-formula` was deleted (the user's say-so). Module `formula` (ab41320 to 170daf3, then c5f97d0) was
+  fast-forwarded into `main`, pushed at c5f97d0 and `formula` deleted
   (the user's say-so, 2026-10-18); CI passed on Linux (2005 tests, 100%
   coverage, 2 min 15 s for the tests). `main` was pushed again up to
-  6cac15e (2026-10-19; CI passed). Earlier: `main` was pushed (de53338, 2026-10-17,
-  the user's say-so). Every push to `main` from f33326f to fb9bd7e
+  af8d826 (2026-10-19; CI passed). Earlier: `main` was pushed (955e580, 2026-10-17,
+  the user's say-so). Every push to `main` from 275bf9c to d6f353b
   failed f23 on Linux by 3.3e-9 relative; summing the rotations in COCO's
-  order (DESIGN.md Decisions) fixed it, and CI passed on de53338 (1578
+  order (DESIGN.md Decisions) fixed it, and CI passed on 955e580 (1578
   tests, 100% coverage).
   Dependabot's PR #1 (setup-uv 9.0.0 to 10.3.0) was merged by rebase on
-  2026-10-17 (2aea30c, the user's say-so), so `ci.yml` now pins a newer
+  2026-10-17 (500a2f9, the user's say-so), so `ci.yml` now pins a newer
   setup-uv than the user's template.
 - `entwined` uses this library as a git dependency (its `symreg` group,
-  since its task S1, 2026-10-18), pinned by full hash: 690f912 until
-  2026-10-24, 693876d since. Its adapters are separate modules in that
+  since its task S1, 2026-10-18), pinned by full hash: c5f97d0 until
+  2026-10-24, 28ccd2b since. Its adapters are separate modules in that
   repo (see its PLAN.md).
 - Module `formula` done (2026-10-18): all 83 problems have `formula()`,
   abstract on `Problem` (results, decisions and the amended spec in
   DESIGN.md). 2005 tests, 100% coverage; the suite takes about 2 min at
   load 4 to 6 (4 min at load 25).
 - Renamed from `optbench` to `optibench` (2026-10-23, the user's request):
-  distribution and import name (a705f51). The GitHub repo is now
+  distribution and import name (4a08344). The GitHub repo is now
   `Jacopo-DM/optibench` (the old URL redirects), `origin` points at it,
-  and `main` was pushed at a705f51 (the user's say-so). The local folder
+  and `main` was pushed at 4a08344 (the user's say-so). The local folder
   became `1xx_projects/optibench` too, with its `.venv` rebuilt (and
   `4xx_dual_pc/optibench` later; DESIGN.md has the current path).
 - Audit (`/zz-11-audit`, 2026-10-23): a fresh clone installs, passes 2005
   tests at 100% coverage and builds a wheel with `py.typed`; the README
   example runs; gitleaks finds nothing. Its shortfalls are tasks 4 to 6
-  below. The housekeeping after it (61a6f30 to ea00dd8: CLAUDE.md copies of
+  below. The housekeeping after it (7d72413 to 1087e9e: CLAUDE.md copies of
   global rules out, this file's tasks, CODEMAP.md's top-level folders,
   virtualenv 21.14.13 for four advisories) is merged into `main` and pushed
-  at ea00dd8 (the user's say-so); CI passed on it.
-- Compliance pass (task 4) merged into `main`, pushed at 693876d (the
+  at 1087e9e (the user's say-so); CI passed on it.
+- Compliance pass (task 4) merged into `main`, pushed at 28ccd2b (the
   user's say-so, 2026-10-23); CI passed on it. Dependabot's PR #2 (the
   uv-pre-commit hook 0.13.1 to 0.13.4) gained a commit setting CI's uv to
   0.13.4 too (2026-10-24, the user's go-ahead); CI passed and it was
-  merged by rebase (af12724). Dependabot's PR #3 (setup-uv 10.3.0 to
-  10.3.1) passed CI and was merged by rebase on 2026-10-25 (03c2846, the
-  user's go-ahead); CI on `main` at 03c2846 was still running then.
+  merged by rebase (d8c450c). Dependabot's PR #3 (setup-uv 10.3.0 to
+  10.3.1) passed CI and was merged by rebase on 2026-10-25 (471ad49, the
+  user's go-ahead); CI on `main` at 471ad49 was still running then.
 
 Next step: the spec of goal `network-fit` (the next goal in order), with
 `/zz-0-02-project-plan` (only the user starts it); `network-core` is merged
-into `main` and pushed (d50a403), and its branches are gone. `multineat`'s
+into `main` and pushed (83c3a5d), and its branches are gone. `multineat`'s
 planning session has the `network-core` interface (sent 2026-10-24), and
 will write its benchmark goal against it. In
 `entwined` (done 2026-10-24, its own session): the move to `optibench`
-at 693876d, with its own `optbench` names renamed too (goal
+at 28ccd2b, with its own `optbench` names renamed too (goal
 `optibench-symreg`, modules `optibench_symreg` and `optibench_table`),
 is pushed on its `better-search` at 9b0f9e4 and the branch
 `optibench-rename` deleted. Its next work is in its own PLAN.md (its
@@ -155,7 +155,7 @@ commit (fac479d) and a Mac commit would have split the branch: the
 hard)") omits the `optibench` group, and its CLAUDE.md says "384
 tests on Linux, 2 of them macOS-only" while the Mac collects 385.
 
-## Baseline (2026-10-25, at 6081195, in `4xx_dual_pc/optibench`)
+## Baseline (2026-10-25, at 3e7617f, in `4xx_dual_pc/optibench`)
 
 Every check in CLAUDE.md passes: ruff format and check, mypy (71 files)
 and pyright clean; `pytest` 2059 tests at 100% branch coverage in 2 min
@@ -170,17 +170,17 @@ then BBOB, then the `entwined` adapters. Downloading RR-6829 (573,076
 bytes, from https://inria.hal.science/inria-00362633/document) and adding
 COCO's Python package as a dev-only dependency are approved too.
 
-1. done, CI green (2026-10-17, de53338): module `python-standard` (approved
-   2026-10-17, commits ae6f494 to the pre-commit and CI commit on branch
+1. done, CI green (2026-10-17, 955e580): module `python-standard` (approved
+   2026-10-17, commits d5c8228 to the pre-commit and CI commit on branch
    `python-standard`, merged into `main`). The spec, the user's four
    answers and what the work found are in DESIGN.md ("Python standard"
    under Decisions, the results row, the rejected approach).
 
 2. done (2026-10-17): the same migration for `entwined` (its PLAN.md).
-3. done (2026-10-18, 569f452 to 0cea41b): module `formula` (spec
+3. done (2026-10-18, ab41320 to 170daf3): module `formula` (spec
    in DESIGN.md, "Approved spec: formula"), asked for by `entwined`'s
-   approved goal `optbench-symreg` (its DESIGN.md). Pushed at 690f912.
-4. done (2026-10-23, branch `python-compliance`, e2b3b49 to 6635487):
+   approved goal `optbench-symreg` (its DESIGN.md). Pushed at c5f97d0.
+4. done (2026-10-23, branch `python-compliance`, f57266a to 457822c):
    `/zz-08-python-compliance` passes all 22 checks; the user's decisions
    are in DESIGN.md ("Python compliance pass").
 5. done (2026-10-24, branch `state-layout`): the state-file layout of
@@ -192,7 +192,7 @@ COCO's Python package as a dev-only dependency are approved too.
    Pages with `/zz-2-01-docs` (named `/zz-09-python-docs` when the task was
    set).
 
-### Goal `network-core`: done (2026-10-24, de90688 to dcd3571)
+### Goal `network-core`: done (2026-10-24, 64c0e7d to d791825)
 
 N1 to N6 built and tested; results in DESIGN.md (rows "network-core N1"
 to "N6"). The spec's speed target of 10 s was not met (28.2 s median);
