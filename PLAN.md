@@ -138,7 +138,7 @@ returns its natural reward, negative where the physics gives one.
   user's go-ahead); CI on `main` at 03c2846 was still running then.
 
 Next step: the spec of goal `network-fit` (the next goal in order), with
-`/zz-04-project-plan` (only the user starts it); `network-core` is merged
+`/zz-0-02-project-plan` (only the user starts it); `network-core` is merged
 into `main` and pushed (d50a403), and its branches are gone. `multineat`'s
 planning session has the `network-core` interface (sent 2026-10-24), and
 will write its benchmark goal against it. In
@@ -189,7 +189,7 @@ COCO's Python package as a dev-only dependency are approved too.
    CLAUDE.md's, its Python version a copy of DESIGN.md's decision); Specs
    and Gotchas in DESIGN.md.
 6. open (the user, 2026-10-23: yes, later): a Sphinx docs site on GitHub
-   Pages with `/py-02-docs` (named `/zz-09-python-docs` when the task was
+   Pages with `/zz-2-01-docs` (named `/zz-09-python-docs` when the task was
    set).
 
 ### Goal `network-core`: done (2026-10-24, de90688 to dcd3571)
