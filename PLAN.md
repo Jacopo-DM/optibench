@@ -86,7 +86,7 @@ A network is scored on any registered problem, where the exact function scores
 - check: `uv run --locked pytest -q --no-cov tests/test_networks_fit.py`
 
 - G1T1 score a network on copying any registered function
-  - status: proposed
+  - status: approved
   - priority: 1
   - check: `uv run --locked pytest -q --no-cov tests/test_networks_fit.py`
   - files: src/optibench/networks/fit.py, src/optibench/networks/__init__.py, tests/test_networks_fit.py, src/optibench/README.md, CODEMAP.md
@@ -107,7 +107,7 @@ pass the tests of every problem, and a network that returns the target scores 0.
 - check: `uv run --locked pytest -q --no-cov tests/test_images.py tests/test_networks_image.py tests/test_all_problems.py`
 
 - G1T2 add the smiley as a problem whose variables are the pixels
-  - status: proposed
+  - status: approved
   - priority: 2
   - check: `uv run --locked pytest -q --no-cov tests/test_images.py tests/test_all_problems.py tests/test_formula.py`
   - files: src/optibench/functions/images.py, src/optibench/functions/__init__.py, src/optibench/functions/references.py, src/optibench/__init__.py, tests/test_images.py, tests/test_all_problems.py, tests/test_formula.py, src/optibench/README.md, CODEMAP.md
@@ -118,7 +118,7 @@ pass the tests of every problem, and a network that returns the target scores 0.
     errors for wrong constants. The risk is that the tests of every problem
     must accept the new suite. The timing script needs no exception.
 - G1T3 add the rings and the checkerboard
-  - status: proposed
+  - status: approved
   - priority: 2
   - needs: G1T2
   - check: `uv run --locked pytest -q --no-cov tests/test_images.py -k "rings or checkerboard"`
@@ -127,7 +127,7 @@ pass the tests of every problem, and a network that returns the target scores 0.
   - cost: about 80 lines and as many of tests
   - serves: the check of G1S2
 - G1T4 score a network on drawing one of the three pictures
-  - status: proposed
+  - status: approved
   - priority: 2
   - needs: G1T1, G1T3
   - check: `uv run --locked pytest -q --no-cov tests/test_networks_image.py`
