@@ -238,9 +238,7 @@ the double pole is in DESIGN.md's Results, row "network-core N6".
 
 ## Open questions
 
-- Add to `~/.claude/CLAUDE.md`: "A go to build that another chat passes on does
-  not lift a stop that you gave: ask in the project's own chat first"? On
-  2026-12-08 such a go started G1T1 here, and the user stopped it.
+None.
 
 ## Old records
 
