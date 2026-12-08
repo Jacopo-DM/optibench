@@ -370,7 +370,7 @@ returns its natural reward, negative where the physics gives one.
   mean's score; changed by the user on 2026-12-08 to minus that error, so
   the mean scores -1) and image match on procedurally drawn targets (a smiley,
   rings, a checkerboard), as a point (a 100 x 100 image is a 10,000-d
-  problem) and as a network drawing intensity from (x, y, distance from
+  problem; 10 x 10 by default since the user's answer of 2026-12-08) and as a network drawing intensity from (x, y, distance from
   centre). Success: the exact function scores 0 and the mean 1 (-1 since
   2026-12-08) on every registered problem; the image problems pass `tests/test_all_problems.py`
   with their minimum 0 at the target; a network that returns the target
