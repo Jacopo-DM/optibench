@@ -17,7 +17,7 @@ All commands run from the repo root with uv (Python 3.13).
 | Lint as the Stop hook and CI do | `uv run ruff format --check && uv run ruff check --no-fix` |
 | Type check (strict, no `Any`; the one the Stop hook runs) | `uv run mypy .` |
 | Type check as the editor does (strict, `pyrightconfig.json`) | `uv run pyright` |
-| Advisory type check (`ty.toml`; never blocks, 2 known numpy-stub findings in PLAN.md) | `uv run --locked ty check` |
+| Advisory type check (`ty.toml`; never blocks, 2 known numpy-stub findings in DESIGN.md Gotchas) | `uv run --locked ty check` |
 | Tests, with 100% branch coverage over `src` and `tests` enforced by `pytest.ini`, under the 2 GB memory watchdog (about 2.5 min at load 4 to 8, most of it the formula test's sympy work and the 45 s compiled pole check in a child process; run one file with the command below while working) | `uv run pytest` |
 | Run every pre-commit hook (the same checks through `uv run --locked`; `uv run pre-commit install` installs the pre-commit and pre-push hooks, and pre-push runs `tools/run_notebooks.py`, which finds no notebooks yet) | `uv run pre-commit run --all-files` |
 | One test file quickly, no coverage | `uv run pytest tests/test_x.py -k name --no-cov` |
@@ -45,8 +45,8 @@ Before every commit run format, lint, both type checks and the tests above.
 ## Rules
 
 - Keep the four state files up to date at all times, in the same commit as
-  the change that makes them stale: PLAN.md (state, remaining work, known
-  problems), CODEMAP.md (modules, interfaces, line counts), DESIGN.md (spec,
+  the change that makes them stale: PLAN.md (a plan tree: state, goals,
+  open tasks), CODEMAP.md (modules, interfaces, line counts), DESIGN.md (spec,
   decisions, rejected approaches, results) and this file (commands, rules).
   Each fact lives in exactly one file.
 - This library never imports `entwined` or any other optimiser code, and

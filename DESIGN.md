@@ -889,6 +889,9 @@ optibench, and what was decided:
 
 ## Rejected approaches
 
+- Pole-balancing variants beyond the four in the network-core spec (the
+  user, 2026-12-08): the plan never included them.
+
 - fastmath for the compiled cart (2026-10-24): chosen by the user on my
   report that it halved the time, but that halving came from the
   parallel kernel, which a stale cache had made serial in the other
@@ -1003,3 +1006,12 @@ optibench, and what was decided:
   proof for other constants) knows it only at the published constants; any
   changed constant gives `minimum is None`, as criterion 4 of the first spec
   says. A caller who wants the minimum of a variant must search for it.
+- `uv run --locked ty check` (advisory) reports 2 `not-iterable` errors, at
+  `functions/other_perm_to_styblinski_tang.py:320` and
+  `functions/steep.py:205`, where `(low, high)` is unpacked from rows of
+  `self.bounds`, which ty types as `float64`. numpy's stubs cause it, and mypy
+  and pyright pass those lines. The user chose to live with them (2026-12-08).
+- Power Sum's recommended b vector is given for d = 4 only (other b give other
+  dimensions, with an unknown minimum). Langermann's constants are for d = 2,
+  and other dimensions work when the caller passes `a` (its minimum is then
+  unknown). The user chose to leave both so (2026-12-08).

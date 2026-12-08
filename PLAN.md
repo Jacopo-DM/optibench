@@ -38,7 +38,7 @@ Work that no goal planned.
     BBOB functions) and the rotations are 37 ms of f16's time, and a faster
     T_osz would help all seven.
 - G0T3 clear the two findings of the advisory type checker
-  - status: proposed
+  - status: dropped 2026-12-08, numpy's stubs cause the findings
   - priority: 3
   - check: `uv run --locked ty check`
   - files: src/optibench/functions/other_perm_to_styblinski_tang.py, src/optibench/functions/steep.py
@@ -48,7 +48,7 @@ Work that no goal planned.
     `self.bounds`, which ty types as `float64`. numpy's stubs cause it, and
     mypy and pyright pass those lines.
 - G0T4 give Power Sum and Langermann constants for more dimensions
-  - status: proposed
+  - status: dropped 2026-12-08, published constants cover one dimension each
   - priority: 3
   - check: user. Power Sum beyond d = 4 and Langermann beyond d = 2 have default constants and a known minimum.
   - note: was a known problem. Power Sum's recommended b vector is given for
@@ -56,7 +56,7 @@ Work that no goal planned.
     Langermann's constants are for d = 2, and other dimensions work when the
     caller passes `a` (its minimum is then unknown).
 - G0T5 add pole-balancing variants beyond the four in the spec
-  - status: proposed
+  - status: dropped 2026-12-08, not planned
   - priority: 3
   - check: user. The variants that the user names are built and tested.
   - note: was Tier 3 of network-core, "not planned". The spec is in DESIGN.md.
@@ -95,7 +95,7 @@ target image.
 A network is scored on any registered problem, where the exact function scores
 0 and the mean scores 1.
 
-- status: proposed
+- status: approved
 - check: `uv run --locked pytest -q --no-cov tests/test_networks_fit.py`
 
 #### G1S2 match an image
@@ -103,7 +103,7 @@ A network is scored on any registered problem, where the exact function scores
 The drawn targets exist as points and as a network task. The point problems
 pass the tests of every problem, and a network that returns the target scores 0.
 
-- status: proposed
+- status: approved
 - check: `uv run --locked pytest -q --no-cov tests/test_images.py tests/test_networks_image.py tests/test_all_problems.py`
 
 ### G2 network-pendulum
@@ -122,7 +122,7 @@ One step equals the published equation to 1e-12, an energy-pumping controller
 that hands over to a linear one swings up and holds in all 15 trials, and a
 network that outputs 0 scores 0.
 
-- status: proposed
+- status: approved
 - check: `uv run --locked pytest -q --no-cov tests/test_networks_pendulum.py`
 
 ### G3 network-maze
@@ -140,7 +140,7 @@ position, for novelty search.
 
 Walls stop the robot, and a scripted route reaches the goal.
 
-- status: proposed
+- status: approved
 - check: `uv run --locked pytest -q --no-cov tests/test_networks_maze.py -k "walls or route"`
 
 #### G3S2 the deceptive maps
@@ -150,7 +150,7 @@ at the goal ends in the dead end. The maps come from the paper only. Afterwards
 they are compared with MultiNEAT's `NoveltySearch.py`, and any difference is
 reported.
 
-- status: proposed
+- status: approved
 - needs: G3S1
 - check: `uv run --locked pytest -q --no-cov tests/test_networks_maze.py -k deceptive`
 
@@ -168,7 +168,7 @@ A network can be scored on keeping a ball off the floor.
 
 A ball alone keeps its energy through 100 bounces to 1e-9.
 
-- status: proposed
+- status: approved
 - check: `uv run --locked pytest -q --no-cov tests/test_networks_ballkeeper.py -k energy`
 
 #### G4S2 keeping task
@@ -177,7 +177,7 @@ A scripted agent that stays under the ball and jumps on time reaches 10,000
 steps, and one that stands still scores the ball's first fall time. Afterwards
 the constants are checked against the numbers of MultiNEAT's `ball_keeper.py`.
 
-- status: proposed
+- status: approved
 - needs: G4S1
 - check: `uv run --locked pytest -q --no-cov tests/test_networks_ballkeeper.py -k agent`
 
@@ -191,7 +191,7 @@ this library as a git dependency pinned at 28ccd2b, and the goals of
 
 Every check in CLAUDE.md passes: ruff format and check, mypy (71 files)
 and pyright clean; `pytest` 2059 tests at 100% branch coverage in 2 min
-47 s; ty (advisory) the 2 findings of G0T3. The speed of
+47 s; ty (advisory) the 2 findings in DESIGN.md Gotchas. The speed of
 the double pole is in DESIGN.md's Results, row "network-core N6".
 
 ## Open questions
