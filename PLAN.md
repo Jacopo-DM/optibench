@@ -64,7 +64,7 @@ Work that no goal planned.
   - status: proposed
   - priority: 3
   - repo: ../203_entwined
-  - check: `grep -A2 '"--rows"' ../203_entwined/src/benchmarks/search_probe.py | grep -q optibench`
+  - check: `grep -A4 '"--rows"' ../203_entwined/src/benchmarks/search_probe.py | grep -q optibench`
   - files: src/benchmarks/search_probe.py
   - note: was in Current state, left for `entwined`'s own sessions, because on
     2026-10-25 the Legion's `better-search` held an unpushed commit (fac479d)
@@ -119,8 +119,8 @@ A network can be scored on swinging a pendulum up and holding it upright.
 #### G2S1 swing-up task
 
 One step equals the published equation to 1e-12, an energy-pumping controller
-that hands over to a linear one wins all 15 trials, and a network that outputs
-0 scores 0.
+that hands over to a linear one swings up and holds in all 15 trials, and a
+network that outputs 0 scores 0.
 
 - status: proposed
 - check: `uv run --locked pytest -q --no-cov tests/test_networks_pendulum.py`
@@ -146,7 +146,9 @@ Walls stop the robot, and a scripted route reaches the goal.
 #### G3S2 the deceptive maps
 
 On Lehman and Stanley's medium and hard maps, a controller that steers straight
-at the goal ends in the dead end.
+at the goal ends in the dead end. The maps come from the paper only. Afterwards
+they are compared with MultiNEAT's `NoveltySearch.py`, and any difference is
+reported.
 
 - status: proposed
 - needs: G3S1
@@ -172,7 +174,8 @@ A ball alone keeps its energy through 100 bounces to 1e-9.
 #### G4S2 keeping task
 
 A scripted agent that stays under the ball and jumps on time reaches 10,000
-steps, and one that stands still scores the ball's first fall time.
+steps, and one that stands still scores the ball's first fall time. Afterwards
+the constants are checked against the numbers of MultiNEAT's `ball_keeper.py`.
 
 - status: proposed
 - needs: G4S1
@@ -181,8 +184,8 @@ steps, and one that stands still scores the ball's first fall time.
 ## Current state
 
 The GitHub repo `Jacopo-DM/optibench` is public (2026-10-18). `entwined` uses
-this library as a git dependency pinned at 28ccd2b, and `multineat` waits for
-the four network goals above.
+this library as a git dependency pinned at 28ccd2b, and the goals of
+`multineat` that use a network task wait until that task is built here.
 
 ## Baseline (2026-10-25, at 3e7617f, in `4xx_dual_pc/optibench`)
 
