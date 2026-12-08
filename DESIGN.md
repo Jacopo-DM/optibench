@@ -402,13 +402,13 @@ returns its natural reward, negative where the physics gives one.
   scripted agent that stays under the ball and jumps on time reaches 10,000
   steps; an agent that stands still scores the ball's first fall time.
 
-### Draft spec: network-fit (2026-12-08, not approved yet)
+### Spec: network-fit (approved by the user, 2026-12-08)
 
 A network is scored on how well its outputs copy a function or a picture. The
 error is the mean squared error divided by the variance of the targets, so 0
 is a perfect copy and a network that always outputs the mean has error 1.
 
-The user's answers on 2026-12-08, each the recommended option:
+The user's choices, each the recommended option:
 
 - Score: minus the error, so a perfect copy scores 0, always outputting the
   mean scores -1, and worse copies score lower. `TrackedTask` keeps the highest
@@ -428,7 +428,7 @@ The user's answers on 2026-12-08, each the recommended option:
   `PythonObjectTraits.ipynb`, because the timing script and some tests would
   need exceptions. Where a network draws the image, it is 100 by 100.
 
-Proposed, for the user to approve:
+What gets built:
 
 - `networks.FitFunction(problem, points=1000, solved_error=0.01)`, a `Task`.
   Each trial draws `points` uniform points in `problem.bounds` from the seed.
@@ -444,7 +444,7 @@ Proposed, for the user to approve:
   variance, so the minimum is 0 at the target. They join the bowl-shaped group
   and a new suite `"image"`, which `test_the_metadata_is_complete` in
   `tests/test_all_problems.py` must accept. Nothing published describes them,
-  so their `url` and `references` would point at MultiNEAT's repo. Each needs
+  so their `url` and `references` point at MultiNEAT's repo. Each needs
   `formula()`, and each new module needs one row in `CHANGED` of
   `tests/test_formula.py`.
 - `networks.ImageMatch`, a `Task` on the same three pictures at size 100. The

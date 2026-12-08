@@ -85,6 +85,19 @@ A network is scored on any registered problem, where the exact function scores
 - status: approved
 - check: `uv run --locked pytest -q --no-cov tests/test_networks_fit.py`
 
+- G1T1 score a network on copying any registered function
+  - status: proposed
+  - priority: 1
+  - check: `uv run --locked pytest -q --no-cov tests/test_networks_fit.py`
+  - files: src/optibench/networks/fit.py, src/optibench/networks/__init__.py, tests/test_networks_fit.py, src/optibench/README.md, CODEMAP.md
+  - risk: low
+  - cost: about 100 lines and as many of tests, no new dependency
+  - serves: the check of G1S1
+  - note: the tests run on every registered problem, where a policy that
+    returns the scaled target scores 0 and one that returns the sample's mean
+    scores -1. They also cover the pass mark, the same score for the same
+    seed, and the ValueError for a sample of equal targets.
+
 #### G1S2 match an image
 
 The drawn targets exist as points and as a network task. The point problems
@@ -92,6 +105,38 @@ pass the tests of every problem, and a network that returns the target scores 0.
 
 - status: approved
 - check: `uv run --locked pytest -q --no-cov tests/test_images.py tests/test_networks_image.py tests/test_all_problems.py`
+
+- G1T2 add the smiley as a problem whose variables are the pixels
+  - status: proposed
+  - priority: 2
+  - check: `uv run --locked pytest -q --no-cov tests/test_images.py tests/test_all_problems.py tests/test_formula.py`
+  - files: src/optibench/functions/images.py, src/optibench/functions/__init__.py, src/optibench/functions/references.py, src/optibench/__init__.py, tests/test_images.py, tests/test_all_problems.py, tests/test_formula.py, src/optibench/README.md, CODEMAP.md
+  - risk: medium
+  - cost: about 120 lines and as many of tests, the new suite "image"
+  - serves: the check of G1S2
+  - note: the tests pin the minimum 0 at the target, sizes 10 and 16, and the
+    errors for wrong constants. The risk is that the tests of every problem
+    must accept the new suite. The timing script needs no exception.
+- G1T3 add the rings and the checkerboard
+  - status: proposed
+  - priority: 2
+  - needs: G1T2
+  - check: `uv run --locked pytest -q --no-cov tests/test_images.py -k "rings or checkerboard"`
+  - files: src/optibench/functions/images.py, src/optibench/functions/__init__.py, src/optibench/__init__.py, tests/test_images.py, src/optibench/README.md, CODEMAP.md
+  - risk: low
+  - cost: about 80 lines and as many of tests
+  - serves: the check of G1S2
+- G1T4 score a network on drawing one of the three pictures
+  - status: proposed
+  - priority: 2
+  - needs: G1T1, G1T3
+  - check: `uv run --locked pytest -q --no-cov tests/test_networks_image.py`
+  - files: src/optibench/networks/image.py, src/optibench/networks/fit.py, src/optibench/networks/__init__.py, tests/test_networks_image.py, src/optibench/README.md, CODEMAP.md
+  - risk: low
+  - cost: about 80 lines and as many of tests
+  - serves: the checks of G1S2 and G1
+  - note: it shares the error rule with G1T1. A policy that returns the target
+    scores 0 and one that returns the mean scores -1, on all three pictures.
 
 ### G2 network-pendulum
 
@@ -174,9 +219,8 @@ The GitHub repo `Jacopo-DM/optibench` is public (2026-10-18). `entwined` uses
 this library as a git dependency pinned at 28ccd2b, and the goals of
 `multineat` that use a network task wait until that task is built here.
 
-DESIGN.md Specs holds the draft spec of network-fit. The user answered its
-three questions on 2026-12-08, but has not seen or approved the draft, so G1
-has no tasks yet, and G2 to G4 have neither a detailed spec nor tasks. A planning session passed on the user's words of
+DESIGN.md Specs holds the approved spec of network-fit. G2 to G4 have neither a
+detailed spec nor tasks. A planning session passed on the user's words of
 2026-12-08, "only update/create the plan; never start any work", so a task
 starts only on the user's go.
 
