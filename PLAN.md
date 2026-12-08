@@ -1,19 +1,206 @@
 # PLAN.md
 
+format: plan-tree 1
+
 ## Goals
 
 A library of optimisation test functions with known answers, built from the
 optimisation pages of the SFU Virtual Library of Simulation Experiments, for
 testing optimisation algorithms (CGP-based ones from `entwined`, and any
-other). The approved specs are in DESIGN.md, the task list below.
+other). The approved specs are in DESIGN.md, the goals and tasks below.
+The four open network goals were asked for by `multineat` and approved on
+2026-10-24, to be done in this order. Their full text is in DESIGN.md Specs,
+"Approved goals: the network tasks".
 
-Network tasks, asked for by `multineat` (2026-10-24): tasks that score a
-network (a function from an input vector to an output vector, with state
-for recurrent ones) instead of a point. All four are new behaviour, numpy
-only, written from the papers, with fixed seeds; done in this order.
-Every task takes a seed and a trial count (the same seed gives the same
-start states, so a network's score repeats), has a solved test, and
-returns its natural reward, negative where the physics gives one.
+### G0 upkeep
+
+Work that no goal planned.
+
+- done: 0 since 2026-12-08
+
+- G0T1 build a Sphinx docs site on GitHub Pages
+  - status: approved
+  - priority: 3
+  - check: user. The docs site opens on GitHub Pages and its pages read well.
+  - note: was task 6, "open (the user, 2026-10-23: yes, later)". Use
+    `/zz-2-01-docs`, which only the user starts.
+- G0T2 give the slowest BBOB functions more room under the speed budget
+  - status: proposed
+  - priority: 3
+  - check: user. With the Mac at load 8, the table of `uv run python -m optibench.scripts.timing` shows f16, f21 and f23 under 100 ms.
+  - files: src/optibench/functions/bbob_common.py
+  - note: was a known problem. The budget is 0.1 s per 100,000 points at
+    d = 10. f16 takes about 93 ms, so it may cross the budget under load,
+    103 ms on 2026-10-17 with another test suite running, old and new code
+    alike. On 2026-10-18, at load 8 from another session's browser tests,
+    f21 (108 ms), f23 (134 ms) and f16 (147 ms) were over, with no change to
+    their code. Rerun at lower load, all 83 passed. T_osz (shared by seven
+    BBOB functions) and the rotations are 37 ms of f16's time, and a faster
+    T_osz would help all seven.
+- G0T3 clear the two findings of the advisory type checker
+  - status: proposed
+  - priority: 3
+  - check: `uv run --locked ty check`
+  - files: src/optibench/functions/other_perm_to_styblinski_tang.py, src/optibench/functions/steep.py
+  - note: was a known problem, left as it is on 2026-10-23. ty reports 2
+    `not-iterable` errors, at `other_perm_to_styblinski_tang.py:320` and
+    `steep.py:205`, where `(low, high)` is unpacked from rows of
+    `self.bounds`, which ty types as `float64`. numpy's stubs cause it, and
+    mypy and pyright pass those lines.
+- G0T4 give Power Sum and Langermann constants for more dimensions
+  - status: proposed
+  - priority: 3
+  - check: user. Power Sum beyond d = 4 and Langermann beyond d = 2 have default constants and a known minimum.
+  - note: was a known problem. Power Sum's recommended b vector is given for
+    d = 4 only (other b give other dimensions, with an unknown minimum).
+    Langermann's constants are for d = 2, and other dimensions work when the
+    caller passes `a` (its minimum is then unknown).
+- G0T5 add pole-balancing variants beyond the four in the spec
+  - status: proposed
+  - priority: 3
+  - check: user. The variants that the user names are built and tested.
+  - note: was Tier 3 of network-core, "not planned". The spec is in DESIGN.md.
+- G0T6 name the `optibench` group in the help of entwined's `--rows` flag
+  - status: proposed
+  - priority: 3
+  - repo: ../203_entwined
+  - check: `grep -A2 '"--rows"' ../203_entwined/src/benchmarks/search_probe.py | grep -q optibench`
+  - files: src/benchmarks/search_probe.py
+  - note: was in Current state, left for `entwined`'s own sessions, because on
+    2026-10-25 the Legion's `better-search` held an unpushed commit (fac479d)
+    and a Mac commit would have split the branch. The help says "groups
+    (panel, hard)". Still so on 2026-12-08.
+- G0T7 correct the test count in entwined's CLAUDE.md
+  - status: proposed
+  - priority: 3
+  - repo: ../203_entwined
+  - check: `! grep -q '384 tests on Linux' ../203_entwined/CLAUDE.md`
+  - files: CLAUDE.md
+  - note: was in Current state, left for `entwined`'s own sessions as G0T6.
+    It says "384 tests on Linux, 2 of them macOS-only" while the Mac collects
+    385. Still so on 2026-12-08.
+
+### G1 network-fit
+
+A network can be scored on fitting any registered function and on drawing a
+target image.
+
+- kind: new behaviour
+- status: approved
+- added: 2026-10-24
+- check: `uv run --locked pytest -q --no-cov tests/test_networks_fit.py tests/test_images.py tests/test_networks_image.py`
+
+#### G1S1 fit a function
+
+A network is scored on any registered problem, where the exact function scores
+0 and the mean scores 1.
+
+- status: proposed
+- check: `uv run --locked pytest -q --no-cov tests/test_networks_fit.py`
+
+#### G1S2 match an image
+
+The drawn targets exist as points and as a network task. The point problems
+pass the tests of every problem, and a network that returns the target scores 0.
+
+- status: proposed
+- check: `uv run --locked pytest -q --no-cov tests/test_images.py tests/test_networks_image.py tests/test_all_problems.py`
+
+### G2 network-pendulum
+
+A network can be scored on swinging a pendulum up and holding it upright.
+
+- kind: new behaviour
+- status: approved
+- added: 2026-10-24
+- needs: G1
+- check: `uv run --locked pytest -q --no-cov tests/test_networks_pendulum.py`
+
+#### G2S1 swing-up task
+
+One step equals the published equation to 1e-12, an energy-pumping controller
+that hands over to a linear one wins all 15 trials, and a network that outputs
+0 scores 0.
+
+- status: proposed
+- check: `uv run --locked pytest -q --no-cov tests/test_networks_pendulum.py`
+
+### G3 network-maze
+
+A network can be scored on a deceptive maze that also returns the robot's final
+position, for novelty search.
+
+- kind: new behaviour
+- status: approved
+- added: 2026-10-24
+- needs: G2
+- check: `uv run --locked pytest -q --no-cov tests/test_networks_maze.py`
+
+#### G3S1 robot and walls
+
+Walls stop the robot, and a scripted route reaches the goal.
+
+- status: proposed
+- check: `uv run --locked pytest -q --no-cov tests/test_networks_maze.py -k "walls or route"`
+
+#### G3S2 the deceptive maps
+
+On Lehman and Stanley's medium and hard maps, a controller that steers straight
+at the goal ends in the dead end.
+
+- status: proposed
+- needs: G3S1
+- check: `uv run --locked pytest -q --no-cov tests/test_networks_maze.py -k deceptive`
+
+### G4 network-ballkeeper
+
+A network can be scored on keeping a ball off the floor.
+
+- kind: new behaviour
+- status: approved
+- added: 2026-10-24
+- needs: G3
+- check: `uv run --locked pytest -q --no-cov tests/test_networks_ballkeeper.py`
+
+#### G4S1 ball physics
+
+A ball alone keeps its energy through 100 bounces to 1e-9.
+
+- status: proposed
+- check: `uv run --locked pytest -q --no-cov tests/test_networks_ballkeeper.py -k energy`
+
+#### G4S2 keeping task
+
+A scripted agent that stays under the ball and jumps on time reaches 10,000
+steps, and one that stands still scores the ball's first fall time.
+
+- status: proposed
+- needs: G4S1
+- check: `uv run --locked pytest -q --no-cov tests/test_networks_ballkeeper.py -k agent`
+
+## Current state
+
+The GitHub repo `Jacopo-DM/optibench` is public (2026-10-18). `entwined` uses
+this library as a git dependency pinned at 28ccd2b, and `multineat` waits for
+the four network goals above.
+
+## Baseline (2026-10-25, at 3e7617f, in `4xx_dual_pc/optibench`)
+
+Every check in CLAUDE.md passes: ruff format and check, mypy (71 files)
+and pyright clean; `pytest` 2059 tests at 100% branch coverage in 2 min
+47 s; ty (advisory) the 2 findings of G0T3. The speed of
+the double pole is in DESIGN.md's Results, row "network-core N6".
+
+## Open questions
+
+None.
+
+## Old records
+
+Everything below is from before the conversion to the plan tree on
+2026-12-08, as it stood.
+
+### Finished goal: network-core
 
 - `network-core` (done 2026-10-24, 64c0e7d to d791825; speed budget 35 s,
   not the 10 s below, the user's choice after measuring): optibench scores a
@@ -31,44 +218,14 @@ returns its natural reward, negative where the physics gives one.
   recurrent reference controller that differences its last two observations
   balances both variants without velocities; 1,000 networks on 100,000
   double-pole steps run in under 10 s on this Mac.
-- `network-fit` (approved 2026-10-24): fit-a-function for any
-  registered problem (inputs scaled to -1..1, targets to 0..1, score =
-  squared error / variance of the sample, so 0 is perfect and 1 is the
-  mean's score) and image match on procedurally drawn targets (a smiley,
-  rings, a checkerboard), as a point (a 100 x 100 image is a 10,000-d
-  problem) and as a network drawing intensity from (x, y, distance from
-  centre). Success: the exact function scores 0 and the mean 1 on every
-  registered problem; the image problems pass `tests/test_all_problems.py`
-  with their minimum 0 at the target; a network that returns the target
-  scores 0.
-- `network-pendulum` (approved 2026-10-24): pendulum swing-up, score =
-  time upright averaged over 15 fixed start states per seed. Success: one
-  step equals the published equation to 1e-12; an energy-pumping
-  controller that hands over to a linear one swings up and holds in all 15
-  trials; a network that outputs 0 scores 0.
-- `network-maze` (approved 2026-10-24): a deceptive maze for novelty
-  search, returning the score (10,000 minus the closest distance to the
-  goal) and a behaviour (the robot's final position); the novelty archive
-  stays the caller's. Instances: Lehman and Stanley's medium and hard maps,
-  from their paper only (the user, 2026-10-24: papers only; MultiNEAT's
-  `NoveltySearch.py` layout is read afterwards as a check, as `cocoex` is
-  for BBOB, and any difference is reported). Success: walls stop the
-  robot in tests; a scripted route reaches the goal; a controller that
-  steers straight at the goal ends in the dead end, which shows the maze
-  is deceptive.
-- `network-ballkeeper` (approved 2026-10-24): ball keeping (no paper;
-  MultiNEAT's `ball_keeper.py` was the only source): a floor and three walls
-  under gravity, an agent that runs and jumps when grounded, a ball dropped
-  with a random x and x velocity, elastic circle-circle and circle-wall
-  collisions in numpy, with constants of optibench's own from the equations
-  (the user, 2026-10-24: papers only), then checked against the old
-  example's numbers afterwards. Score = steps until the ball touches the
-  floor, capped at 15,000, averaged over 20 starts; solved at 10,000.
-  Success: a ball alone keeps its energy through 100 bounces to 1e-9; a
-  scripted agent that stays under the ball and jumps on time reaches 10,000
-  steps; an agent that stands still scores the ball's first fall time.
 
-## Current state (2026-10-24)
+#### Goal `network-core`: done (2026-10-24, 64c0e7d to d791825)
+
+N1 to N6 built and tested; results in DESIGN.md (rows "network-core N1"
+to "N6"). The spec's speed target of 10 s was not met (28.2 s median);
+the user set a 35 s budget instead.
+
+### Current state (2026-10-24)
 
 - Tier 1 (walking skeleton) done and on `main` (7c38a7b; `main` had no
   commits, so the branch `tier1-skeleton` simply became `main`).
@@ -155,14 +312,7 @@ commit (fac479d) and a Mac commit would have split the branch: the
 hard)") omits the `optibench` group, and its CLAUDE.md says "384
 tests on Linux, 2 of them macOS-only" while the Mac collects 385.
 
-## Baseline (2026-10-25, at 3e7617f, in `4xx_dual_pc/optibench`)
-
-Every check in CLAUDE.md passes: ruff format and check, mypy (71 files)
-and pyright clean; `pytest` 2059 tests at 100% branch coverage in 2 min
-47 s; ty (advisory) the 2 findings under Known problems. The speed of
-the double pole is in DESIGN.md's Results, row "network-core N6".
-
-## Tasks (approved modules, 2026-10-17)
+#### Tasks (approved modules, 2026-10-17)
 
 The user approved both specs (now in DESIGN.md, "Approved spec: bbob and
 classics") and their task lists on 2026-10-17, with the order: classics,
@@ -188,42 +338,3 @@ COCO's Python package as a dev-only dependency are approved too.
    (Constraints dropped: its dependency rule was a stale copy of
    CLAUDE.md's, its Python version a copy of DESIGN.md's decision); Specs
    and Gotchas in DESIGN.md.
-6. open (the user, 2026-10-23: yes, later): a Sphinx docs site on GitHub
-   Pages with `/zz-2-01-docs` (named `/zz-09-python-docs` when the task was
-   set).
-
-### Goal `network-core`: done (2026-10-24, 64c0e7d to d791825)
-
-N1 to N6 built and tested; results in DESIGN.md (rows "network-core N1"
-to "N6"). The spec's speed target of 10 s was not met (28.2 s median);
-the user set a 35 s budget instead.
-
-Tier 3, not planned: any pole variant beyond the four in the spec.
-
-## Open questions
-
-None.
-
-## Known problems
-
-- BBOB f16 takes about 93 ms per 100,000 points at d = 10, close to the
-  0.1 s budget; under heavier load it may cross it (103 ms on 2026-10-17
-  with another test suite running, old and new code alike). On 2026-10-18,
-  at load 8 from another session's browser tests, f21 (108 ms), f23
-  (134 ms) and f16 (147 ms) were over too, with no change to their code;
-  rerun at lower load, all 83 passed. T_osz (shared by seven
-  BBOB functions) and the rotations are 37 ms of that; speeding up T_osz
-  would help them all.
-- `uv run --locked ty check` (advisory) reports 2 `not-iterable` errors,
-  at `functions/other_perm_to_styblinski_tang.py:320` and
-  `functions/steep.py:205`: unpacking `(low, high)` from rows of
-  `self.bounds`, which ty types as `float64`. numpy's stubs cause it;
-  mypy and pyright pass those lines. Left as they are (2026-10-23).
-- Power Sum's recommended b vector is given for d = 4 only (other b give
-  other dimensions, with an unknown minimum). Langermann's constants are for
-  d = 2; other dimensions work when the caller passes `a`
-  (and its minimum is then unknown).
-- Functions whose minimum was found numerically (or is published without a
-  proof for other constants) know it only at the
-  published constants; any changed constant gives `minimum is None`. A
-  caller who wants the minimum of a variant must search for it.
