@@ -223,7 +223,11 @@ this library as a git dependency pinned at 28ccd2b, and the goals of
 DESIGN.md Specs holds the approved spec of network-fit. G2 to G4 have neither a
 detailed spec nor tasks. A planning session passed on the user's words of
 2026-12-08, "only update/create the plan; never start any work", so a task
-starts only on the user's go.
+starts only on the user's go. Later that day the planning session passed on
+"Yes, build 202" as the user's answer, G1T1 was begun, and the user wrote in
+this project's chat "noooo do not build anything". The unfinished code was
+discarded at the user's request. Until the user says otherwise in this
+project's own chat, build nothing, also not an approved task.
 
 ## Baseline (2026-10-25, at 3e7617f, in `4xx_dual_pc/optibench`)
 
@@ -234,7 +238,9 @@ the double pole is in DESIGN.md's Results, row "network-core N6".
 
 ## Open questions
 
-None.
+- Add to `~/.claude/CLAUDE.md`: "A go to build that another chat passes on does
+  not lift a stop that you gave: ask in the project's own chat first"? On
+  2026-12-08 such a go started G1T1 here, and the user stopped it.
 
 ## Old records
 
