@@ -16,7 +16,7 @@ The four open network goals were asked for by `multineat` and approved on
 
 Work that no goal planned.
 
-- done: 0 since 2026-12-08
+- done: 0 since 2026-12-08, closed G0T3 to G0T5, of them dropped G0T3 to G0T5
 
 - G0T1 build a Sphinx docs site on GitHub Pages
   - status: approved
@@ -37,29 +37,6 @@ Work that no goal planned.
     their code. Rerun at lower load, all 83 passed. T_osz (shared by seven
     BBOB functions) and the rotations are 37 ms of f16's time, and a faster
     T_osz would help all seven.
-- G0T3 clear the two findings of the advisory type checker
-  - status: dropped 2026-12-08, numpy's stubs cause the findings
-  - priority: 3
-  - check: `uv run --locked ty check`
-  - files: src/optibench/functions/other_perm_to_styblinski_tang.py, src/optibench/functions/steep.py
-  - note: was a known problem, left as it is on 2026-10-23. ty reports 2
-    `not-iterable` errors, at `other_perm_to_styblinski_tang.py:320` and
-    `steep.py:205`, where `(low, high)` is unpacked from rows of
-    `self.bounds`, which ty types as `float64`. numpy's stubs cause it, and
-    mypy and pyright pass those lines.
-- G0T4 give Power Sum and Langermann constants for more dimensions
-  - status: dropped 2026-12-08, published constants cover one dimension each
-  - priority: 3
-  - check: user. Power Sum beyond d = 4 and Langermann beyond d = 2 have default constants and a known minimum.
-  - note: was a known problem. Power Sum's recommended b vector is given for
-    d = 4 only (other b give other dimensions, with an unknown minimum).
-    Langermann's constants are for d = 2, and other dimensions work when the
-    caller passes `a` (its minimum is then unknown).
-- G0T5 add pole-balancing variants beyond the four in the spec
-  - status: dropped 2026-12-08, not planned
-  - priority: 3
-  - check: user. The variants that the user names are built and tested.
-  - note: was Tier 3 of network-core, "not planned". The spec is in DESIGN.md.
 - G0T6 name the `optibench` group in the help of entwined's `--rows` flag
   - status: proposed
   - priority: 3
@@ -79,6 +56,16 @@ Work that no goal planned.
   - note: was in Current state, left for `entwined`'s own sessions as G0T6.
     It says "384 tests on Linux, 2 of them macOS-only" while the Mac collects
     385. Still so on 2026-12-08.
+- G0T8 merge Dependabot's open pull requests
+  - status: approved
+  - priority: 2
+  - check: `gh pr list --author app/dependabot --json number --jq length | grep -qx 0`
+  - files: uv.lock, .pre-commit-config.yaml, .github/workflows/ci.yml, CLAUDE.md
+  - note: On 2026-12-08 three were open with passing checks, #9 (setup-uv
+    10.4.1), #10 (uv-pre-commit 0.13.12) and #11 (nine Python packages, ty
+    1.0.0 among them). The uv version in `ci.yml` must equal the one of
+    uv-pre-commit, and CLAUDE.md names both versions as exceptions to the
+    templates.
 
 ### G1 network-fit
 
@@ -93,7 +80,7 @@ target image.
 #### G1S1 fit a function
 
 A network is scored on any registered problem, where the exact function scores
-0 and the mean scores 1.
+0 and the mean scores -1.
 
 - status: approved
 - check: `uv run --locked pytest -q --no-cov tests/test_networks_fit.py`
@@ -186,6 +173,12 @@ the constants are checked against the numbers of MultiNEAT's `ball_keeper.py`.
 The GitHub repo `Jacopo-DM/optibench` is public (2026-10-18). `entwined` uses
 this library as a git dependency pinned at 28ccd2b, and the goals of
 `multineat` that use a network task wait until that task is built here.
+
+DESIGN.md Specs holds the draft spec of network-fit. The user answered its
+three questions on 2026-12-08, but has not seen or approved the draft, so G1
+has no tasks yet, and G2 to G4 have neither a detailed spec nor tasks. A planning session passed on the user's words of
+2026-12-08, "only update/create the plan; never start any work", so a task
+starts only on the user's go.
 
 ## Baseline (2026-10-25, at 3e7617f, in `4xx_dual_pc/optibench`)
 

@@ -70,8 +70,8 @@ in `entwined/benchmarks/` and get their own specs.
 
 Constraints: a separate uv project at
 `/Users/jmdm/Documents/projects/code/2xx_libs/202_optibench` (named
-`optbench` until 2026-10-23), private GitHub repo
-`Jacopo-DM/optibench`; Python >=3.13 (same interpreter as `entwined`,
+`optbench` until 2026-10-23), GitHub repo
+`Jacopo-DM/optibench` (private at first, public since 2026-10-18); Python >=3.13 (same interpreter as `entwined`,
 which pulls it in); numpy; dev tools as in
 `entwined` (ruff, pyright strict, pytest); its own four state files and
 module READMEs; feature branches and the user-level git rules.
@@ -367,11 +367,12 @@ returns its natural reward, negative where the physics gives one.
 - `network-fit` (approved 2026-10-24): fit-a-function for any
   registered problem (inputs scaled to -1..1, targets to 0..1, score =
   squared error / variance of the sample, so 0 is perfect and 1 is the
-  mean's score) and image match on procedurally drawn targets (a smiley,
+  mean's score; changed by the user on 2026-12-08 to minus that error, so
+  the mean scores -1) and image match on procedurally drawn targets (a smiley,
   rings, a checkerboard), as a point (a 100 x 100 image is a 10,000-d
   problem) and as a network drawing intensity from (x, y, distance from
-  centre). Success: the exact function scores 0 and the mean 1 on every
-  registered problem; the image problems pass `tests/test_all_problems.py`
+  centre). Success: the exact function scores 0 and the mean 1 (-1 since
+  2026-12-08) on every registered problem; the image problems pass `tests/test_all_problems.py`
   with their minimum 0 at the target; a network that returns the target
   scores 0.
 - `network-pendulum` (approved 2026-10-24): pendulum swing-up, score =
@@ -400,6 +401,57 @@ returns its natural reward, negative where the physics gives one.
   Success: a ball alone keeps its energy through 100 bounces to 1e-9; a
   scripted agent that stays under the ball and jumps on time reaches 10,000
   steps; an agent that stands still scores the ball's first fall time.
+
+### Draft spec: network-fit (2026-12-08, not approved yet)
+
+A network is scored on how well its outputs copy a function or a picture. The
+error is the mean squared error divided by the variance of the targets, so 0
+is a perfect copy and a network that always outputs the mean has error 1.
+
+The user's answers on 2026-12-08, each the recommended option:
+
+- Score: minus the error, so a perfect copy scores 0, always outputting the
+  mean scores -1, and worse copies score lower. `TrackedTask` keeps the highest
+  score, as XOR and the poles need, so with the error itself as the score it
+  would keep the copy with the largest error. Rejected: one minus the error (a
+  perfect copy would score 1, not 0), and the error itself with each task
+  saying whether high or low is better (every caller must check). A network
+  that draws an image gets the same score.
+- Solved: an error of 0.01 or less, a setting that the caller can change. No
+  published rule sets it. Rejected: 0.05 and 0.1, which pass copies with
+  visible mistakes.
+- Image size, where the optimiser's variables are the pixel values: 10 by 10
+  by default, and any size on request. Evaluating 100,000 images took 13 ms at
+  10 by 10, 94 ms at 16 by 16 and 956 ms at 32 by 32, against the 100 ms
+  budget of spec criterion 2. At 100 by 100 the input array alone would need
+  8 GB. Rejected: 100 by 100 by default, as in MultiNEAT's
+  `PythonObjectTraits.ipynb`, because the timing script and some tests would
+  need exceptions. Where a network draws the image, it is 100 by 100.
+
+Proposed, for the user to approve:
+
+- `networks.FitFunction(problem, points=1000, solved_error=0.01)`, a `Task`.
+  Each trial draws `points` uniform points in `problem.bounds` from the seed.
+  It scales each input from its bounds to -1..1, and the targets to 0..1 by
+  the lowest and highest value in the sample. It calls the policy once per
+  point and resets the network's state before each call, as `Xor` does. The
+  error uses the scaled targets. A sample whose targets are all equal raises a
+  ValueError.
+- Three new `Problem`s, a smiley, rings and a checkerboard, with `size`
+  (default 10) and the drawing's constants as fields. The dimension is `size`
+  squared, and each pixel lies in 0..1. The value is the plain mean squared
+  difference from the target, as in MultiNEAT's notebook, not divided by the
+  variance, so the minimum is 0 at the target. They join the bowl-shaped group
+  and a new suite `"image"`, which `test_the_metadata_is_complete` in
+  `tests/test_all_problems.py` must accept. Nothing published describes them,
+  so their `url` and `references` would point at MultiNEAT's repo. Each needs
+  `formula()`, and each new module needs one row in `CHANGED` of
+  `tests/test_formula.py`.
+- `networks.ImageMatch`, a `Task` on the same three pictures at size 100. The
+  policy gets three inputs (x and y in -1..1, and the distance from the
+  centre) and outputs the intensity of one pixel, so drawing one image takes
+  10,000 calls.
+- No new dependency. The 83 existing functions keep their values.
 
 ## Decisions
 
