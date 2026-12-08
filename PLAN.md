@@ -70,7 +70,7 @@ Work that no goal planned.
 ### G1 network-fit
 
 A network can be scored on fitting any registered function and on drawing a
-target image.
+target image. Each task below follows "Spec: network-fit" in DESIGN.md.
 
 - kind: new behaviour
 - status: approved
@@ -110,7 +110,7 @@ pass the tests of every problem, and a network that returns the target scores 0.
   - status: approved
   - priority: 2
   - check: `uv run --locked pytest -q --no-cov tests/test_images.py tests/test_all_problems.py tests/test_formula.py`
-  - files: src/optibench/functions/images.py, src/optibench/functions/__init__.py, src/optibench/functions/references.py, src/optibench/__init__.py, tests/test_images.py, tests/test_all_problems.py, tests/test_formula.py, src/optibench/README.md, CODEMAP.md
+  - files: src/optibench/functions/images.py, src/optibench/functions/__init__.py, src/optibench/functions/references.py, src/optibench/registry.py, src/optibench/__init__.py, tests/test_images.py, tests/test_all_problems.py, tests/test_formula.py, src/optibench/README.md, CODEMAP.md
   - risk: medium
   - cost: about 120 lines and as many of tests, the new suite "image"
   - serves: the check of G1S2
@@ -136,7 +136,8 @@ pass the tests of every problem, and a network that returns the target scores 0.
   - cost: about 80 lines and as many of tests
   - serves: the checks of G1S2 and G1
   - note: it shares the error rule with G1T1. A policy that returns the target
-    scores 0 and one that returns the mean scores -1, on all three pictures.
+    scores 0 and one that returns the mean scores -1, on all three pictures. The target is the minimum of the picture
+    problem at size 100.
 
 ### G2 network-pendulum
 
