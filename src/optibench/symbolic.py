@@ -86,11 +86,11 @@ class _Sympy(Protocol):
     def log(self, x: Expr | float, /) -> Expr: ...
     def floor(self, x: Expr | float, /) -> Expr: ...
     def sqrt(self, x: Expr | float, /) -> Expr: ...
-    def Abs(self, x: Expr | float, /) -> Expr: ...  # ruff: ignore[invalid-function-name]  # sympy's own name
-    def Add(self, *terms: Expr | float) -> Expr: ...  # ruff: ignore[invalid-function-name]  # sympy's own name
-    def Mul(self, *factors: Expr | float) -> Expr: ...  # ruff: ignore[invalid-function-name]  # sympy's own name
-    def Max(self, *args: Expr | float, evaluate: bool) -> Expr: ...  # ruff: ignore[invalid-function-name]  # sympy's own name
-    def Min(self, *args: Expr | float, evaluate: bool) -> Expr: ...  # ruff: ignore[invalid-function-name]  # sympy's own name
+    def Abs(self, x: Expr | float, /) -> Expr: ...  # ruff: ignore[non-lowercase-function-name]  # sympy's own name
+    def Add(self, *terms: Expr | float) -> Expr: ...  # ruff: ignore[non-lowercase-function-name]  # sympy's own name
+    def Mul(self, *factors: Expr | float) -> Expr: ...  # ruff: ignore[non-lowercase-function-name]  # sympy's own name
+    def Max(self, *args: Expr | float, evaluate: bool) -> Expr: ...  # ruff: ignore[non-lowercase-function-name]  # sympy's own name
+    def Min(self, *args: Expr | float, evaluate: bool) -> Expr: ...  # ruff: ignore[non-lowercase-function-name]  # sympy's own name
 
     Piecewise: _PiecewiseType
     ITE: object

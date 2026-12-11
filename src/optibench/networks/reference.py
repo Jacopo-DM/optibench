@@ -86,7 +86,7 @@ class LinearController:
         self._dt = task.cart.dt * task.cart.substeps
         self._last: NDArray[np.float64] | None = None
 
-    def reset(self, n: int) -> None:  # ruff: ignore[unused-method-argument]  # the Policy protocol passes n
+    def reset(self, n: int) -> None:  # ruff: ignore[unused-method-parameter]  # the Policy protocol passes n
         """Forget the last observation."""
         self._last = None
 
