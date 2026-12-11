@@ -887,7 +887,7 @@ What gets built:
     the package as `optibench.scripts`, because the template's
     `pythonpath = src` and `--cov=src` must not change and the tests import
     the scripts; they have no import-time side effects. Overrides that
-    ignore `self` take `@typing.override`, which ruff's `no-self-use`
+    ignore `self` take `@typing.override`, which ruff's `unused-self`
     honours, instead of suppression comments. `Tracked` becomes a mutable
     model (`frozen=False`), the standard's exception for records that must
     change. Pyright stays in the dev group as a check, since the standard
